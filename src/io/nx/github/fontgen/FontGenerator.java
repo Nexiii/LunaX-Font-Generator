@@ -29,9 +29,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
+@SuppressWarnings("serial")
 public class FontGenerator extends JFrame {
-
-	private static final long serialVersionUID = 4614295879310455840L;
+	
 	private JComboBox<String> fontComboBox;
     private JSpinner sizeSpinner;
     private JSpinner paddingSpinner;
@@ -42,7 +42,6 @@ public class FontGenerator extends JFrame {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {}
-
         SwingUtilities.invokeLater(() -> {
             FontGenerator window = new FontGenerator();
             window.setVisible(true);
@@ -74,8 +73,8 @@ public class FontGenerator extends JFrame {
         paddingSpinner = new JSpinner(new SpinnerNumberModel(1, 0, 20, 1)); // Default 1px wie in deinem Code
         formPanel.add(paddingSpinner);
 
-        formPanel.add(new JLabel("Anti-Aliasing:"));
-        smoothCheckBox = new JCheckBox("True");
+        formPanel.add(new JLabel("Smoothing:"));
+        smoothCheckBox = new JCheckBox("");
         smoothCheckBox.setSelected(false);
         formPanel.add(smoothCheckBox);
 
